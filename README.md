@@ -1,6 +1,6 @@
 # Medibook
 
-Medibook is a mobile-friendly medication tracker prototype. This static version starts with sample data and stores changes in the current browser. It needs no build step or server-side setup.
+Medibook is a mobile-friendly medication tracker prototype. This static version starts empty (no sample data) and stores changes in the current browser. It needs no build step or server-side setup.
 
 ## Publish with GitHub Pages
 

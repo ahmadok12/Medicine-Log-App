@@ -17,23 +17,10 @@ function shift(day, offset) {
 }
 const fmt = (day, options) => date(day).toLocaleDateString(undefined,options);
 let patients = [
-  { name:'Myself', sessions:[
-    { name:'First session', start:shift(today,-14) },
-    { name:'Previous treatment', start:shift(today,-40), end:shift(today,-33) },
-  ] },
-  { name:'Sample patient', sessions:[{ name:'First session', start:shift(today,-4) }] },
+  { name:'Myself', sessions:[{ name:'First session', start:today }] },
 ];
-let medicines = [
-  {name:'Vitamin B12',quantity:'1 tablet',slots:[{label:'Morning',clock:'08:00'}],patient:0,session:0,start:shift(today,-14),every:1},
-  {name:'Vitamin D3',quantity:'1 capsule',slots:[{label:'Afternoon',clock:'13:00'}],patient:0,session:0,start:shift(today,-7),every:7},
-  {name:'Magnesium',quantity:'1 tablet',slots:[{label:'Evening',clock:'18:00'}],patient:0,session:0,start:shift(today,-9),every:1},
-  {name:'Sample capsule',quantity:'1 capsule',slots:[{label:'Morning',clock:'08:00'}],patient:0,session:1,start:shift(today,-40),days:8,every:1},
-  {name:'Sample liquid',quantity:'5 mL',slots:[{label:'After lunch',clock:'14:00'}],patient:1,session:0,start:shift(today,-4),every:1},
-];
-let taken = new Map([
-  ['0:'+today+':0',today+'T08:04'], ['2:'+shift(today,-1)+':0',shift(today,-1)+'T18:02'],
-  ['0:'+shift(today,-1)+':0',shift(today,-1)+'T08:04'], ['3:'+shift(today,-38)+':0',shift(today,-38)+'T08:06'],
-]);
+let medicines = [];
+let taken = new Map();
 let patient=0, session=0, selected=today, period=today, length=7, view='schedule', toastTimer;
 const main=document.querySelector('#main');
 const dialog=document.querySelector('#dialog');
